@@ -1,0 +1,17 @@
+@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<Umbraco.Cms.Core.Models.Blocks.BlockListItem>
+@using Ai12z.Umbraco.Widgets
+@using Ai12z.Umbraco.Widgets.Components
+@using Microsoft.Extensions.Options
+@using Umbraco.Extensions
+@inject IOptionsSnapshot<Ai12zWidgetOptions> WidgetOptions
+@{
+    var widget = WidgetOptions.Value;
+    var configId = Model.Content.Value<string>("configId")?.Trim();
+    if (string.IsNullOrWhiteSpace(configId) || string.IsNullOrWhiteSpace(widget.ProjectApiKey))
+    {
+        return;
+    }
+    var mode = string.IsNullOrWhiteSpace(widget.Mode) ? "prod" : widget.Mode;
+}
+@Html.Raw(Ai12zScriptLoader.GetHtml(widget.Version))
+<search-results-page config-id="@configId" data-key="@widget.ProjectApiKey" data-mode="@mode"></search-results-page>

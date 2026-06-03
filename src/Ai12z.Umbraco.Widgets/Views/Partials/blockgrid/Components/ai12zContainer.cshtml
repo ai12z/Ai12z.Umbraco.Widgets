@@ -1,0 +1,19 @@
+@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<Umbraco.Cms.Core.Models.Blocks.BlockGridItem>
+@using Ai12z.Umbraco.Widgets
+@using Ai12z.Umbraco.Widgets.Components
+@using Microsoft.Extensions.Options
+@using Umbraco.Extensions
+@inject IOptionsSnapshot<Ai12zWidgetOptions> WidgetOptions
+@{
+    var widget = WidgetOptions.Value;
+    var keyName = Model.Content.Value<string>("keyName")?.Trim();
+    if (string.IsNullOrWhiteSpace(keyName) || string.IsNullOrWhiteSpace(widget.ProjectApiKey))
+    {
+        return;
+    }
+    var instanceId = Model.Content.Value<string>("instanceId")?.Trim();
+    var parameters = Model.Content.Value<string>("parameters")?.Trim();
+    var mode = string.IsNullOrWhiteSpace(widget.Mode) ? "prod" : widget.Mode;
+}
+@Html.Raw(Ai12zScriptLoader.GetHtml(widget.Version))
+<ai12z-container key-name="@keyName" instance-id="@(string.IsNullOrWhiteSpace(instanceId) ? null : instanceId)" parameters="@(string.IsNullOrWhiteSpace(parameters) ? null : parameters)" data-key="@widget.ProjectApiKey" data-mode="@mode"></ai12z-container>

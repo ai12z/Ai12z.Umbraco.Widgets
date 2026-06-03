@@ -1,0 +1,96 @@
+<div ng-controller="Ai12z.SettingsController as vm" class="ai12z-settings">
+
+    <umb-box>
+        <umb-box-header title="ai12z"
+                        description="Configure the ai12z connector and chatbot widgets."></umb-box-header>
+        <umb-box-content>
+
+            <div class="ai12z-banner">
+                <strong>Two ways to sync content with ai12z:</strong>
+                <ol>
+                    <li><strong>Native Umbraco Webhooks</strong> <em>(recommended)</em> — Settings → Webhooks. Leave <em>Content Sync Enabled</em> below OFF.</li>
+                    <li><strong>This package</strong> — Tick <em>Content Sync Enabled</em> below.</li>
+                </ol>
+                <p>Pick one. Using both at once causes duplicate ingestion.</p>
+            </div>
+
+            <div ng-if="vm.loaded === false" class="ai12z-loading">
+                <umb-loader></umb-loader>
+            </div>
+
+            <form ng-if="vm.loaded" name="ai12zSettingsForm" novalidate>
+
+                <h3 class="ai12z-section-title">Content Sync</h3>
+
+                <umb-control-group label="Endpoint URL"
+                                   description="Full connector service endpoint URL from the ai12z portal.">
+                    <input type="text"
+                           class="umb-property-editor umb-textstring"
+                           ng-model="vm.model.sync.endpoint"
+                           placeholder="https://integration.ai12z.com/api/connector/{id}?projectid={pid}" />
+                </umb-control-group>
+
+                <umb-control-group label="Connector API Key"
+                                   description="Connector-level API key from the ai12z portal Generate Keys button. Sent as the x-api-key header on every request.">
+                    <input type="password"
+                           class="umb-property-editor umb-textstring"
+                           ng-model="vm.model.sync.connectorApiKey"
+                           autocomplete="new-password" />
+                </umb-control-group>
+
+                <umb-control-group label="Content Sync Enabled"
+                                   description="When ON, this package emits real-time events on publish / unpublish / delete AND serves the bulk sync endpoint at POST /ai12z/sync. If you have configured a native Umbraco Webhook, leave this OFF — running both at once causes duplicate ingestion.">
+                    <umb-checkbox model="vm.model.sync.enabled"></umb-checkbox>
+                </umb-control-group>
+
+                <h3 class="ai12z-section-title">Chatbot Widget</h3>
+
+                <umb-control-group label="Enable Chatbot on All Pages"
+                                   description="When enabled, the ai12z chatbot appears on every page. Requires a Project API Key.">
+                    <umb-checkbox model="vm.model.widget.enabled"></umb-checkbox>
+                </umb-control-group>
+
+                <umb-control-group label="Project API Key"
+                                   description="Project-level API key from the ai12z portal Project Settings → API Keys. Different from the Connector API Key.">
+                    <input type="password"
+                           class="umb-property-editor umb-textstring"
+                           ng-model="vm.model.widget.projectApiKey"
+                           autocomplete="new-password" />
+                </umb-control-group>
+
+                <umb-control-group label="Widget Version"
+                                   description="ai12z web component library version from the CDN. Examples: latest, 3.10.0.">
+                    <input type="text"
+                           class="umb-property-editor umb-textstring"
+                           ng-model="vm.model.widget.version"
+                           placeholder="latest" />
+                </umb-control-group>
+
+                <umb-control-group label="Bot Config ID"
+                                   description="Optional bot configuration ID for custom chatbot appearance/behavior.">
+                    <input type="text"
+                           class="umb-property-editor umb-textstring"
+                           ng-model="vm.model.widget.botConfigId" />
+                </umb-control-group>
+
+                <div class="ai12z-actions">
+                    <button type="button"
+                            class="btn btn-primary"
+                            ng-click="vm.save()"
+                            ng-disabled="vm.saving">
+                        <span ng-if="!vm.saving">Save</span>
+                        <span ng-if="vm.saving">Saving…</span>
+                    </button>
+                    <span class="ai12z-saved" ng-if="vm.justSaved">Saved.</span>
+                </div>
+
+                <div class="ai12z-error" ng-if="vm.error">
+                    {{ vm.error }}
+                </div>
+
+            </form>
+
+        </umb-box-content>
+    </umb-box>
+
+</div>

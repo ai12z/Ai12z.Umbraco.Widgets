@@ -1,0 +1,18 @@
+@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<Umbraco.Cms.Core.Models.Blocks.BlockListItem>
+@using Ai12z.Umbraco.Widgets
+@using Ai12z.Umbraco.Widgets.Components
+@using Microsoft.Extensions.Options
+@using Umbraco.Extensions
+@inject IOptionsSnapshot<Ai12zWidgetOptions> WidgetOptions
+@{
+    var widget = WidgetOptions.Value;
+    var configId = Model.Content.Value<string>("configId")?.Trim();
+    if (string.IsNullOrWhiteSpace(configId) || string.IsNullOrWhiteSpace(widget.ProjectApiKey))
+    {
+        return;
+    }
+    var question = Model.Content.Value<string>("question")?.Trim();
+    var mode = string.IsNullOrWhiteSpace(widget.Mode) ? "prod" : widget.Mode;
+}
+@Html.Raw(Ai12zScriptLoader.GetHtml(widget.Version))
+<ai12z-knowledge-box config-id="@configId" question="@(string.IsNullOrWhiteSpace(question) ? null : question)" data-key="@widget.ProjectApiKey" data-mode="@mode"></ai12z-knowledge-box>

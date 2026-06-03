@@ -1,0 +1,64 @@
+/* ai12z settings dashboard — minimal styling. Inherits Umbraco backoffice
+   layout from umb-box / umb-control-group; we only style the bits Umbraco
+   doesn't (banner, section headings, action row). */
+
+.ai12z-settings .ai12z-banner {
+    background: #f6f8fb;
+    border-left: 4px solid #1b264f;
+    padding: 12px 16px;
+    margin-bottom: 24px;
+    border-radius: 3px;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.ai12z-settings .ai12z-banner ol {
+    margin: 8px 0 8px 24px;
+    padding: 0;
+}
+
+.ai12z-settings .ai12z-banner p {
+    margin: 8px 0 0;
+    color: #555;
+}
+
+.ai12z-settings .ai12z-section-title {
+    margin-top: 32px;
+    margin-bottom: 12px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #1b264f;
+    border-bottom: 1px solid #e6e9ee;
+    padding-bottom: 6px;
+}
+
+.ai12z-settings .ai12z-section-title:first-child {
+    margin-top: 0;
+}
+
+.ai12z-settings .ai12z-actions {
+    margin-top: 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.ai12z-settings .ai12z-saved {
+    color: #1f8a4c;
+    font-size: 13px;
+}
+
+.ai12z-settings .ai12z-error {
+    margin-top: 16px;
+    padding: 10px 14px;
+    background: #fdecea;
+    border-left: 4px solid #c62828;
+    color: #7a1c1c;
+    font-size: 13px;
+    border-radius: 3px;
+}
+
+.ai12z-settings .ai12z-loading {
+    padding: 32px;
+    text-align: center;
+}

@@ -1,0 +1,26 @@
+{
+  "$schema": "https://marketplace.umbraco.com/umbraco-marketplace-schema.json",
+  "Title": "ai12z: AI Discoverability, Search & Digital Assistants",
+  "Description": "Bring AI discoverability, AI search, digital assistants, and adaptive web experiences to your Umbraco website.",
+  "Category": "Search",
+  "PackageType": "Integration",
+  "LicenseTypes": [
+    "Free"
+  ],
+  "AuthorDetails": {
+    "Name": "ai12z",
+    "Description": "AI discoverability, search, and digital assistants for the web.",
+    "Url": "https://ai12z.com/",
+    "ImageUrl": "https://github.com/ai12z.png"
+  },
+  "DocumentationUrl": "https://ai12z.com/",
+  "IssueTrackerUrl": "https://github.com/ai12z/Ai12z.Umbraco.Widgets/issues",
+  "Tags": [
+    "ai",
+    "discoverability",
+    "search",
+    "chatbot",
+    "digital-assistant",
+    "integration"
+  ]
+}

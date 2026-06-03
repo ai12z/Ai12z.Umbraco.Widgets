@@ -1,0 +1,24 @@
+{
+  "//": "Spec for the ai12z backoffice dashboard. NOT the source of truth at runtime — Umbraco 13's manifest scanner only walks the host's physical App_Plugins/ folder and won't discover this file when the package ships its UI as RCL static-web-assets at /_content/. The actual registration lives in Admin/Ai12zManifestFilter.cs (programmatic, points at the /_content/ paths). Keep this JSON in sync with the filter for documentation purposes.",
+
+  "dashboards": [
+    {
+      "alias": "ai12z.settings",
+      "view": "/App_Plugins/Ai12z/views/settings.html",
+      "sections": ["settings"],
+      "weight": 100,
+      "access": [
+        { "deny": "translator" },
+        { "grant": "admin" }
+      ]
+    }
+  ],
+
+  "javascript": [
+    "/App_Plugins/Ai12z/js/settings.controller.js"
+  ],
+
+  "css": [
+    "/App_Plugins/Ai12z/css/settings.css"
+  ]
+}

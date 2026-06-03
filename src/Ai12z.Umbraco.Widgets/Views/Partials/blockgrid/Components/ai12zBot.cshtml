@@ -1,0 +1,21 @@
+@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<Umbraco.Cms.Core.Models.Blocks.BlockGridItem>
+@using Ai12z.Umbraco.Widgets
+@using Ai12z.Umbraco.Widgets.Components
+@using Microsoft.Extensions.Options
+@using Umbraco.Extensions
+@inject IOptionsSnapshot<Ai12zWidgetOptions> WidgetOptions
+@{
+    var widget = WidgetOptions.Value;
+    if (string.IsNullOrWhiteSpace(widget.ProjectApiKey))
+    {
+        return;
+    }
+    var localConfigId = Model.Content.Value<string>("botConfigId")?.Trim();
+    var configId = !string.IsNullOrWhiteSpace(localConfigId) ? localConfigId : widget.BotConfigId;
+    var mode = string.IsNullOrWhiteSpace(widget.Mode) ? "prod" : widget.Mode;
+}
+@Html.Raw(Ai12zScriptLoader.GetHtml(widget.Version))
+@* Suppresses the global Ai12zBotInjector on this page so the anchored bot wins. *@
+<script>window.__ai12zBotOverride=true;</script>
+@* Razor omits the attribute entirely when the expression evaluates to null. *@
+<ai12z-bot data-key="@widget.ProjectApiKey" data-mode="@mode" config-id="@(string.IsNullOrWhiteSpace(configId) ? null : configId)"></ai12z-bot>

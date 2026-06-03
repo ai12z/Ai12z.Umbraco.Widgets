@@ -1,0 +1,66 @@
+<Project Sdk="Microsoft.NET.Sdk.Razor">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AddRazorSupportForMvc>true</AddRazorSupportForMvc>
+    <RootNamespace>Ai12z.Umbraco.Widgets</RootNamespace>
+    <PackageId>Ai12z.Umbraco.Widgets</PackageId>
+    <Version>0.1.3</Version>
+    <Title>ai12z: AI Discoverability, Search &amp; Digital Assistants</Title>
+    <Description>Bring AI discoverability, AI search, digital assistants, and adaptive web experiences to your Umbraco website.</Description>
+    <Authors>ai12z</Authors>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageTags>umbraco;umbraco-marketplace;ai12z;cms;chatbot;search;ai;discoverability;digital-assistant</PackageTags>
+    <PackageProjectUrl>https://ai12z.com</PackageProjectUrl>
+    <!-- Drives the Marketplace "Source repository" link and the GitHub
+         statistics block. Must be a PUBLIC GitHub repo named after the
+         PackageId. -->
+    <RepositoryUrl>https://github.com/ai12z/Ai12z.Umbraco.Widgets</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="..\..\README.md" Pack="true" PackagePath="\" />
+    <!-- Umbraco Marketplace reads this from the package root: overrides the
+         listing Title/Description shown on marketplace.umbraco.com. -->
+    <None Include="..\..\umbraco-marketplace.json" Pack="true" PackagePath="\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!--
+      Backoffice translations. Embedded into the assembly so the
+      Ai12zLanguageFileWriter notification handler can extract them to
+      {ContentRoot}/App_Plugins/Ai12z/Lang/ at startup, which is where
+      Umbraco 13's LocalizedTextServiceFileSources scans for package
+      language files. RCL static-web-asset paths aren't reachable from
+      the lang scanner — same architectural quirk as the manifest scanner.
+    -->
+    <EmbeddedResource Include="Lang\*.xml" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Umbraco.Cms.Web.Website" Version="13.13.1" />
+    <PackageReference Include="Umbraco.Cms.Web.BackOffice" Version="13.13.1" />
+  </ItemGroup>
+
+  <!--
+    The AngularJS settings dashboard ships in wwwroot/App_Plugins/Ai12z/.
+    Microsoft.NET.Sdk.Razor treats wwwroot/ contents as static web assets, so
+    the host serves these files at
+    /_content/Ai12z.Umbraco.Widgets/App_Plugins/Ai12z/{...}.
+
+    IMPORTANT: Umbraco 13's manifest scanner walks ONLY the host's physical
+    App_Plugins/ folder. It does NOT discover package.manifest files served
+    from /_content/. The dashboard is therefore registered programmatically
+    by Admin/Ai12zManifestFilter — see that file. The package.manifest in
+    wwwroot stays as a readable spec but is not what Umbraco reads at runtime.
+
+    Bumping a static asset (e.g. a controller.js change) requires a package
+    version bump so the host pulls the new file out of _content/.
+  -->
+</Project>

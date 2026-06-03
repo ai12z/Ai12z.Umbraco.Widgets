@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<!--
+  Backoffice translations for the ai12z package. This file is shipped as an
+  EmbeddedResource and extracted at app start to {ContentRoot}/App_Plugins/
+  Ai12z/Lang/en-US.xml so Umbraco 13's LocalizedTextServiceFileSources picks
+  it up alongside the core translations. Without this file, the dashboard
+  tab renders as [ai12z.settings] (Umbraco's missing-translation marker).
+-->
+<language>
+  <area alias="dashboardTabs">
+    <key alias="ai12z.settings">Ai12z Settings</key>
+  </area>
+</language>
